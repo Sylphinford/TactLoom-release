@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>TactLoom 侧边栏</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <img class="logo" src="icons/icon32.png" alt="" />
+      <h1>TactLoom</h1>
+      <span class="ver" id="ver"></span>
+      <!-- 测试模式变量表：顶栏常驻，任何一层编辑里都能点开，不用一路退回首页 -->
+      <button class="bar-test" id="testbtn" title="测试模式变量表">
+        <span class="bt-mark" id="testmark">○</span>
+        <span class="bt-t">变量</span>
+        <span class="bt-n" id="testnum" hidden></span>
+      </button>
+    </header>
+    <div id="app"></div>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

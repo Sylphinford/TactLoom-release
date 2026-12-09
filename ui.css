@@ -1,0 +1,2222 @@
+:root {
+  --bg: #0b1512;
+  --bg-2: #0f1d18;
+  --bg-3: #132a23;
+  --line: rgba(93, 202, 165, 0.18);
+  --line-strong: rgba(93, 202, 165, 0.38);
+  --text: #d8efe8;
+  --text-2: #9dc4b9;
+  --text-3: #6f8c84;
+  --accent: #5dcaa5;
+  --accent-strong: #1d9e75;
+  --danger: #e24b4a;
+  --warn: #ef9f27;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+body.popup {
+  width: 340px;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+/* ── 顶栏 ─────────────────────────────────────────────────────────────── */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-2);
+  flex: none;
+}
+
+.bar .logo {
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+}
+
+.bar h1 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+.bar .ver {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text-3);
+  font-family: var(--mono);
+}
+
+/*
+ * 顶栏上的测试模式入口。
+ *
+ * 放在这里而不是只在首页：调试时用户停在某一步的参数页上，
+ * 想看变量表就得连点两次「返回」，看完还得再走回去 —— 一条链路上来回四步。
+ * 顶栏在每一层都在，点开是「叠上去」而不是「退回去」，返回就回到原来的位置。
+ */
+.bar-test {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text-3);
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.bar-test:hover {
+  border-color: var(--line-strong);
+  color: var(--text-2);
+}
+
+.bar-test.on {
+  border-color: rgba(93, 202, 165, 0.45);
+  background: rgba(93, 202, 165, 0.12);
+  color: #9fe4c8;
+}
+
+.bar-test .bt-mark {
+  font-size: 10px;
+  line-height: 1;
+}
+
+.bar-test .bt-n {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: inherit;
+  opacity: 0.85;
+}
+
+#app {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── 视图骨架 ─────────────────────────────────────────────────────────── */
+.view {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.vhead {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.vtitle {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vcount {
+  font-size: 11px;
+  color: var(--text-3);
+  font-family: var(--mono);
+}
+
+/*
+ * 标题即按钮。改名是这个页面里唯一一个「改对象本身」的动作，它必须看起来像能点。
+ *
+ * 底色和边框平时全部去掉：400px 的标题栏里，一个带边框的方块会和「返回」抢注意力。
+ * 只留悬停时的一点底色，和常驻的一支小笔 —— 笔不能只在悬停时出现，
+ * 用户先得知道这里能改，才会把鼠标移上来。
+ */
+.vtitle-edit {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 4px;
+  margin-left: -4px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.vtitle-edit:hover {
+  background: var(--bg-3);
+  border-color: var(--line);
+}
+
+.vt-t {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vt-pen {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  /* 比正文淡一档但不至于看不见：它得先把「这里能改」说出口，才有人把鼠标移上来 */
+  color: var(--text-2);
+}
+
+.vtitle-edit:hover .vt-pen {
+  color: var(--accent);
+}
+
+/* 输入框接管标题的位置：尺寸和标题对齐，否则点下去整行会跳一下 */
+.vtitle-inp {
+  padding: 1px 4px;
+  margin-left: -4px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  outline: none;
+}
+
+.vbody {
+  padding: 10px 12px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.type-hint {
+  font-size: 11.5px;
+  color: var(--text-2);
+  background: var(--bg-2);
+  border-left: 2px solid var(--accent-strong);
+  padding: 7px 10px;
+  border-radius: 0 8px 8px 0;
+}
+
+/* ── 通用控件 ─────────────────────────────────────────────────────────── */
+.status {
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 11.5px;
+  color: var(--text-2);
+  border-bottom: 1px solid var(--line);
+  word-break: break-all;
+}
+
+.status b {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 4px;
+}
+
+button {
+  font-family: inherit;
+  font-size: 12px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-3);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+button:hover {
+  background: #174034;
+  border-color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+button.primary {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #04120e;
+  font-weight: 500;
+  flex: 1;
+}
+
+button.primary:hover {
+  background: #23b485;
+}
+
+button.danger {
+  color: #f7c1c1;
+  border-color: rgba(226, 75, 74, 0.5);
+}
+
+button.danger:hover {
+  background: #3a1a19;
+}
+
+button.link {
+  border: none;
+  background: none;
+  color: var(--accent);
+  padding: 0;
+  font-size: 11.5px;
+}
+
+button.link:hover {
+  background: none;
+  text-decoration: underline;
+}
+
+button.mini {
+  padding: 3px 8px;
+  font-size: 11px;
+  border-radius: 6px;
+  flex: none;
+}
+
+button.mini.danger {
+  color: #f7c1c1;
+}
+
+button.row-menu {
+  color: var(--text-3);
+  min-width: 26px;
+  padding: 3px 0;
+}
+
+button.sm {
+  padding: 5px 10px;
+  font-size: 11.5px;
+  border-radius: 7px;
+}
+
+button.primary.sm {
+  flex: none;
+}
+
+button.danger-solid {
+  flex: none;
+  background: #b83a39;
+  border-color: #b83a39;
+  color: #fff;
+}
+
+button.danger-solid:hover {
+  background: #cc4443;
+}
+
+.confirm-msg {
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.6;
+  word-break: break-word;
+  /* 导入确认要说清「替换谁、丢什么、有几条警告」，单行挤不下 —— 允许换行 */
+  white-space: pre-line;
+  max-height: 42vh;
+  overflow-y: auto;
+}
+
+.add-btn {
+  width: 100%;
+  padding: 10px;
+  border-style: dashed;
+  color: var(--accent);
+  background: rgba(93, 202, 165, 0.06);
+}
+
+.inp {
+  width: 100%;
+  font-family: inherit;
+  font-size: 12.5px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+}
+
+.inp:focus {
+  border-color: var(--accent);
+}
+
+textarea.inp {
+  min-height: 62px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.sw {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent-strong);
+  flex: none;
+}
+
+.sec {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.sec-t {
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+.sec-h {
+  font-size: 10.5px;
+  color: var(--text-3);
+}
+
+.fld {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fld-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.fld-l {
+  font-size: 11.5px;
+  color: var(--text-2);
+}
+
+.fld-h {
+  font-size: 10.5px;
+  color: var(--text-3);
+  line-height: 1.5;
+}
+
+/*
+ * 一排小数字参数：两列，一行一个。
+ *
+ * 「时序」区原来是四个 `.fld`，每个占一整行（标签 / 满宽输入框 / 两行说明），
+ * 四个加起来四百多像素 —— 而它们全是两三位数。这里把「标签 + 输入框 + 单位」
+ * 收进一个窄条，整块框成输入框的样子，一眼看出是可填的。
+ * 说明走 `title` 悬停，不占版面。
+ */
+.num-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 8px;
+}
+
+.num-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  padding: 3px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.num-row:focus-within {
+  border-color: var(--accent);
+}
+
+.nr-l {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+  color: var(--text-2);
+}
+
+.nr-v {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  flex: none;
+}
+
+/* 边框交给 `.num-row` 画，输入框自己透明 —— 否则小方格里套一个小方块 */
+.num-inp {
+  width: 48px;
+  padding: 3px 0;
+  border: none;
+  background: transparent;
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.num-inp:focus {
+  border-color: transparent;
+}
+
+/* 上下箭头在 48px 的格子里会挤掉数字，用键盘和滚轮就够了 */
+.num-inp::-webkit-inner-spin-button,
+.num-inp::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.nr-u {
+  font-size: 10px;
+  color: var(--text-3);
+  font-family: var(--mono);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.pad {
+  padding: 8px 12px;
+}
+
+.hint {
+  padding: 2px 12px 10px;
+  font-size: 11px;
+  color: var(--text-3);
+  line-height: 1.6;
+}
+
+.vbody .hint {
+  padding: 0;
+}
+
+.empty {
+  padding: 14px 12px;
+  color: var(--text-3);
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+
+/* ── 任务 / 步骤列表 ──────────────────────────────────────────────────── */
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px 4px;
+  font-size: 11px;
+  color: var(--text-3);
+  letter-spacing: 0.5px;
+}
+
+.step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 10px;
+}
+
+/* 标题栏右侧的动作组：两个 link 按钮并排，别让 space-between 把它们拆到两边 */
+.sec-acts {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/*
+ * 目录行。
+ *
+ * 和脚本卡片刻意长得不一样：脚本是一张「可以点进去」的卡（有边框、有 hover 抬升），
+ * 目录是一条「分组标题」（无边框、名字加粗、点一下折叠）。
+ * 两者外形一样的话，用户会去点目录、以为能打开什么东西。
+ */
+.folder-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px 6px 6px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  color: var(--text-2);
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.folder-row:hover {
+  background: var(--bg-2);
+  border-color: var(--line);
+}
+
+/* 折叠箭头：没有子项时也占位，否则同级目录的名字会左右不对齐 */
+.fx {
+  flex: none;
+  width: 12px;
+  font-size: 10px;
+  color: var(--text-2);
+  text-align: center;
+}
+
+/* 文件夹图标用 CSS 画：emoji 在 Windows / macOS / Linux 上字形差太多，还会带颜色 */
+.ficon {
+  flex: none;
+  position: relative;
+  width: 13px;
+  height: 10px;
+  border-radius: 2px;
+  background: rgba(93, 202, 165, 0.55);
+}
+
+.ficon::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -3px;
+  width: 6px;
+  height: 4px;
+  border-radius: 2px 2px 0 0;
+  background: inherit;
+}
+
+.folder-row.collapsed .ficon {
+  background: rgba(93, 202, 165, 0.3);
+}
+
+.fname {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fcount {
+  flex: none;
+  font-size: 10px;
+  font-family: var(--mono);
+  color: var(--text-3);
+  padding: 0 4px;
+}
+
+.fcount.empty {
+  opacity: 0.6;
+}
+
+.step-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 6px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+  /* 落点线是绝对定位的伪元素，锚在这一行上 */
+  position: relative;
+}
+
+.step-row:hover {
+  border-color: var(--line-strong);
+  background: var(--bg-3);
+}
+
+.step-row.off {
+  opacity: 0.5;
+}
+
+/*
+ * 选中态。
+ *
+ * 用左边一条竖线 + 淡底色，不用整块高亮：侧边栏底色本来就深，整块高亮会让
+ * 名字的对比度掉下去，而这里最要紧的恰恰是「我选中的是哪几个脚本」。
+ */
+.step-row.sel {
+  border-color: var(--accent);
+  background: rgba(93, 202, 165, 0.1);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.step-row.sel:hover {
+  border-color: var(--accent);
+  background: rgba(93, 202, 165, 0.14);
+}
+
+/*
+ * 拖动排序。
+ *
+ * 被拖的那一行留在文档流里淡下去，而不是浮起来跟着指针走：跟手需要给元素
+ * position: fixed 并每帧改 transform，一屏十几行时反而更卡；而用户真正需要的
+ * 信息只有两个 —— 「我抓住的是哪一步」和「它要插到哪儿」，前者靠淡出，后者靠一条线。
+ */
+.step-row.dragging {
+  opacity: 0.4;
+  border-style: dashed;
+  cursor: grabbing;
+}
+
+.step-row.drop-before::before,
+.step-row.drop-after::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px rgba(93, 202, 165, 0.25);
+  z-index: 2;
+}
+
+.step-row.drop-before::before {
+  top: -2px;
+}
+
+.step-row.drop-after::after {
+  bottom: -2px;
+}
+
+/* 拖动期间整页跟手：指针划到列表外时不该出现文本选择的 I 形光标 */
+body.sorting,
+body.sorting * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+/*
+ * 复选框：自己画。
+ *
+ * 系统默认的复选框在深色面板上是一块纯白方块 —— 比任务名还显眼，
+ * 一整列白点会把「这一行是什么」压下去。appearance: none 之后用主题色画，
+ * 未选中是一个安静的描边方框。
+ */
+.row-check {
+  flex: none;
+  position: relative;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--bg);
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.row-check:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* 勾：两条边旋转 45°，比引入一个图标字体便宜得多 */
+.row-check:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid #04120e;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* ── 批量操作栏 ───────────────────────────────────────────────────────── */
+.bulk {
+  margin: 0 10px 6px;
+  padding: 7px 9px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--bg-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bulk-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bulk-n {
+  font-size: 11.5px;
+  color: var(--text-2);
+  font-family: var(--mono);
+}
+
+/* 折叠目录里的脚本没被选中 —— 这件事必须写在按钮旁边，不能只靠一次 toast */
+.bulk-hint {
+  font-size: 10.5px;
+  color: var(--warn);
+  line-height: 1.5;
+}
+
+.bulk-acts {
+  display: flex;
+  gap: 6px;
+}
+
+.bulk-acts button {
+  flex: 1;
+}
+
+/* 0 个选中时按钮是灰的：点下去什么都不发生比灰着更让人困惑 */
+.bulk-acts button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.bulk-acts button:disabled:hover {
+  background: none;
+  border-color: var(--line);
+}
+
+.idx {
+  flex: none;
+  width: 20px;
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.row-t {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+}
+
+.row-t span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-s {
+  font-size: 10.5px;
+  color: var(--text-3);
+  font-family: var(--mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-w {
+  font-size: 10px;
+  color: var(--warn);
+}
+
+.badge {
+  flex: none;
+  font-size: 9.5px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: rgba(93, 202, 165, 0.14);
+  color: var(--accent);
+}
+
+.badge.off {
+  background: rgba(226, 75, 74, 0.16);
+  color: #f7c1c1;
+}
+
+/* 弱定位策略（CSS 路径 / 坐标）：能跑，但页面一改就失效，值得扫列表时留意 */
+.badge.tgt-weak {
+  background: rgba(226, 163, 60, 0.16);
+  color: #f0c980;
+}
+
+.badge.tgt-weak.bad {
+  background: rgba(226, 75, 74, 0.16);
+  color: #f7c1c1;
+}
+
+/*
+ * 跳转徽标。
+ *
+ * 列表是按顺序排的，而带跳转的脚本执行顺序可能来回跳 —— 这是列表本身
+ * 表达不了的事实，所以单独给一个颜色，扫一眼就知道哪几行是岔路口。
+ */
+.badge.jump {
+  background: rgba(93, 202, 165, 0.1);
+  color: var(--text-2);
+}
+
+.badge.jump.bad {
+  background: rgba(226, 75, 74, 0.16);
+  color: #f7c1c1;
+}
+
+/* ── 判定条件列表 ─────────────────────────────────────────────────────── */
+
+.cond-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/*
+ * 一条条件一行。
+ *
+ * 比步骤行更矮：条件常常有三五条，而它们在这里的作用是「扫一眼核对」，
+ * 不是「逐个点开看细节」—— 细节在点进去的那一页里。
+ */
+.cond-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 7px 6px 5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-2);
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+
+.cond-row:hover {
+  border-color: var(--line-strong);
+  background: var(--bg-3);
+}
+
+.cond-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.cond-t {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+/* 类型 + 比较方式是「元信息」：小一号、压低亮度，别和期望值抢注意力 */
+.cond-kind {
+  flex: none;
+  font-size: 11px;
+  color: var(--text-2);
+}
+
+/* 期望值才是要核对的那个东西：正文亮度 + 等宽 */
+.cond-val {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text);
+}
+
+/* 选择器单独一行：最长、最需要逐字符核对，所以等宽 + 省略号 + title */
+.cond-s {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--text-3);
+}
+
+/* 还没选目标：这句话本身就是警告，别让它混在灰字里 */
+.cond-s.empty {
+  font-family: inherit;
+  font-size: 11.5px;
+  color: #f0c980;
+}
+
+.cond-go {
+  flex: none;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.cond-empty {
+  padding: 10px 11px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+/*
+ * 变量列表的一行。
+ *
+ * 结构和判定条件那套一模一样（.cond-row），因为两件事的阅读动作也一样：
+ * 一行一条、扫一眼核对。区别只在右边多了 ↑ ↓ —— 顺序对「设置变量」是语义，
+ * 对判定条件只是排版。
+ */
+.var-row .cond-kind {
+  color: var(--text);
+  font-size: 11.5px;
+  font-family: var(--mono);
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.var-eq {
+  flex: none;
+  color: var(--text-3);
+  font-size: 11px;
+}
+
+/* 表达式和字面量必须一眼分开：一个是「原样存」，一个是「每次都重算」 */
+.var-expr {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #8fb7e8;
+}
+
+.var-move {
+  flex: none;
+  display: flex;
+  gap: 2px;
+}
+
+.var-arrow {
+  min-width: 20px;
+  padding: 0 3px;
+  line-height: 1.5;
+}
+
+.var-arrow:disabled {
+  opacity: 0.25;
+}
+
+/* 行内预览：常态压得很低，hover 才亮起来 —— 它是个顺手确认的工具，不是主按钮 */
+button.row-probe {
+  flex: none;
+  color: var(--text-3);
+  min-width: 24px;
+  padding: 3px 0;
+  font-size: 12px;
+}
+
+button.row-probe:hover {
+  color: var(--accent);
+}
+
+button.row-probe:disabled {
+  color: var(--text-3);
+  opacity: 0.55;
+}
+
+/* ── 定位链 ───────────────────────────────────────────────────────────── */
+.chain {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px;
+  background: var(--bg);
+}
+
+.chain-row {
+  display: flex;
+  gap: 8px;
+  font-size: 10.5px;
+  font-family: var(--mono);
+  color: var(--text-3);
+}
+
+.chain-row.primary {
+  color: var(--accent);
+}
+
+.chain-k {
+  flex: none;
+  width: 58px;
+}
+
+.chain-v {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── 分支入口 ─────────────────────────────────────────────────────────── */
+.nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  padding: 9px 10px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+
+/*
+ * 一支分支一张卡。
+ *
+ * 「这一支做什么」和「这一支的内部动作」必须长在同一个框里 —— 它们是同一个决定的
+ * 两个部分（执行内部动作 / 跳过去），分开放会让人以为下面那句「或者…」是另一个功能。
+ */
+.branch-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 9px 9px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg-2);
+}
+
+/* 设了跳转的卡换个边框色：它现在处于「内部动作不会执行」的状态 */
+.branch-card.jumped {
+  border-color: rgba(239, 159, 39, 0.32);
+}
+
+.br-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.br-tag {
+  flex: none;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  line-height: 16px;
+  border: 1px solid transparent;
+}
+
+.br-tag.then {
+  color: #9fe4c8;
+  background: rgba(93, 202, 165, 0.12);
+  border-color: rgba(93, 202, 165, 0.3);
+}
+
+.br-tag.else {
+  color: var(--text-3);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--line);
+}
+
+/*
+ * 「否则如果」介于两者之间：比「否则」亮一档（它还是个条件），
+ * 比「则」暗一档（它不是终点）。档号写在文字里，不靠颜色区分第几档。
+ */
+.br-tag.elif {
+  color: var(--text-2);
+  background: rgba(93, 202, 165, 0.07);
+  border-color: rgba(93, 202, 165, 0.22);
+  font-family: var(--mono);
+}
+
+.br-t {
+  font-size: 11.5px;
+  color: var(--text-2);
+}
+
+.br-sel {
+  width: 100%;
+}
+
+/* 卡片里的入口行不用再自带外框：卡片本身就是那个框 */
+.branch-card .nav-row {
+  background: var(--bg-3);
+}
+
+.nav-row.dim {
+  opacity: 0.55;
+}
+
+.br-warn {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #f0c980;
+}
+
+/* 卡头的删除按钮靠右：卡头左边是「哪一支」，右边是「这一支要不要了」 */
+.br-del {
+  flex: none;
+  margin-left: auto;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-3);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.br-del:hover {
+  color: var(--danger);
+  border-color: rgba(226, 75, 74, 0.5);
+  background: rgba(226, 75, 74, 0.08);
+}
+
+/*
+ * 阶梯的条件直接写在卡上。
+ *
+ * 用等宽字体：这里写的是表达式，`a < 0.5` 里的空格和符号对齐之后更好读；
+ * 两行高是给 `contains(text("#x"), "abc")` 这类长条件留的余地，短条件不会因此变丑。
+ */
+.branch-card .br-cond {
+  width: 100%;
+  min-height: 40px;
+  resize: vertical;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* 加档按钮用虚线框：它不是一个「动作」，是往序列里再插一档 */
+.add-elif {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px dashed var(--line);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-3);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.add-elif:hover {
+  color: var(--accent);
+  border-color: var(--line-strong);
+  background: rgba(93, 202, 165, 0.05);
+}
+
+.nav-n {
+  font-size: 11px;
+  color: var(--text-3);
+  font-family: var(--mono);
+}
+
+/* ── 弹层 ─────────────────────────────────────────────────────────────── */
+.sheet-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.sheet {
+  background: var(--bg-2);
+  border-top: 1px solid var(--line-strong);
+  border-radius: 14px 14px 0 0;
+  max-height: 78vh;
+  overflow-y: auto;
+  padding-bottom: 8px;
+}
+
+.sheet-tall {
+  max-height: 86vh;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sheet-title {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.sheet-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid rgba(93, 202, 165, 0.08);
+  background: none;
+  font-size: 13px;
+}
+
+.sheet-item:hover {
+  background: var(--bg-3);
+}
+
+.sheet-item.danger {
+  color: #f7c1c1;
+}
+
+.sheet-item.cancel {
+  color: var(--text-3);
+  border-bottom: none;
+}
+
+.pick-group {
+  padding: 10px 12px 4px;
+  font-size: 10.5px;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+.pick-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  padding: 0 12px 6px;
+}
+
+.chip {
+  padding: 9px 6px;
+  font-size: 12px;
+  border-radius: 9px;
+  background: var(--bg-3);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 200;
+  padding: 7px 14px;
+  border-radius: 18px;
+  background: #16302a;
+  border: 1px solid var(--line-strong);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.toast.error {
+  border-color: rgba(226, 75, 74, 0.6);
+  color: #f7c1c1;
+}
+
+.toast.warn {
+  border-color: rgba(239, 159, 39, 0.6);
+  color: #fac775;
+}
+
+/* ── 日志 ─────────────────────────────────────────────────────────────── */
+.logs {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.7;
+  padding: 8px 12px;
+  max-height: 180px;
+  overflow-y: auto;
+  color: var(--text-2);
+  border-top: 1px solid var(--line);
+  background: #08110f;
+}
+
+.logs .warn {
+  color: var(--warn);
+}
+
+.logs .error {
+  color: #f09595;
+}
+
+.logs .ts {
+  color: var(--text-3);
+  margin-right: 6px;
+}
+
+/* ── popup 专用 ───────────────────────────────────────────────────────── */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0 8px 8px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.list li:hover {
+  background: var(--bg-2);
+  border-color: var(--line);
+}
+
+.list .name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+}
+
+.list .meta {
+  font-size: 11px;
+  color: var(--text-3);
+  font-family: var(--mono);
+}
+
+/* ── 页面点选 ─────────────────────────────────────────────────────────── */
+.pick-row {
+  display: flex;
+}
+
+.pick-btn {
+  flex: 1;
+  padding: 9px 12px;
+  border-style: dashed;
+  border-color: rgba(93, 202, 165, 0.45);
+  background: rgba(93, 202, 165, 0.07);
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.pick-btn:hover {
+  background: rgba(93, 202, 165, 0.14);
+  border-color: var(--accent);
+}
+
+/* 点选进行中：换成琥珀色，和「入口」明确区分，用户才知道再点一下是取消 */
+.pick-btn.on {
+  border-style: solid;
+  border-color: rgba(226, 163, 60, 0.7);
+  background: rgba(226, 163, 60, 0.14);
+  color: #f0c980;
+}
+
+.pick-btn.on:hover {
+  background: rgba(226, 163, 60, 0.22);
+  border-color: #e2a33c;
+}
+
+/* 当前目标：明确写「已生效」，因为这一步没有保存按钮，用户容易以为还差一次确认 */
+.pick-target {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid rgba(93, 202, 165, 0.28);
+  border-radius: 8px;
+  background: rgba(93, 202, 165, 0.07);
+  font-size: 11.5px;
+}
+
+.pk-k {
+  flex: none;
+  color: var(--text-3);
+}
+
+.pk-v {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--mono);
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pk-ok {
+  flex: none;
+  font-size: 10.5px;
+  color: var(--accent);
+}
+
+/* 手动 CSS 收进折叠区：和点选并列的两个「应用」入口是设计错误 */
+.adv-toggle {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-3);
+  font-size: 11px;
+}
+
+.adv-toggle:hover {
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.adv-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
+}
+
+/* 必须显式写：作者样式里的 display:flex 会盖掉 [hidden] 的 UA 规则 */
+.adv-body[hidden] {
+  display: none;
+}
+
+/* ── 预览 ─────────────────────────────────────────────────────────────── */
+.probe-btn {
+  flex: none;
+  padding: 9px 12px;
+  font-size: 12px;
+  border-style: solid;
+  border-color: rgba(93, 202, 165, 0.35);
+  background: transparent;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.probe-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.probe-btn:disabled {
+  opacity: 0.6;
+}
+
+/* 结论常驻在参数页里，颜色区分「能用 / 有歧义 / 失效」三档 */
+.probe-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.probe-line {
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  word-break: break-word;
+  border: 1px solid transparent;
+}
+
+.probe-line.ok {
+  background: rgba(93, 202, 165, 0.1);
+  border-color: rgba(93, 202, 165, 0.32);
+  color: #9fe4c8;
+}
+
+.probe-line.warn {
+  background: rgba(226, 163, 60, 0.1);
+  border-color: rgba(226, 163, 60, 0.34);
+  color: #f0c980;
+}
+
+.probe-line.bad {
+  background: rgba(226, 75, 74, 0.1);
+  border-color: rgba(226, 75, 74, 0.34);
+  color: #f7c1c1;
+}
+
+/* [hidden] 的 UA 规则会被上面的 display 盖掉，必须显式写 */
+.probe-line[hidden] {
+  display: none;
+}
+
+.probe-line .pl-head {
+  display: flex;
+  gap: 5px;
+  align-items: flex-start;
+}
+
+.probe-line .pl-mark {
+  flex: none;
+  font-weight: 500;
+}
+
+.probe-line .pl-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 变量来源用等宽：用户要拿它和上面写的表达式逐字对照 */
+.probe-line .pl-vars {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.probe-line .pl-var {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-2);
+}
+
+.probe-line .pl-var b {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.probe-line .pl-notes {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.probe-line .pl-note {
+  color: var(--text-3);
+  font-size: 11px;
+  padding-left: 9px;
+  position: relative;
+}
+
+.probe-line .pl-note::before {
+  content: '·';
+  position: absolute;
+  left: 2px;
+}
+
+/* 缺值手填：虚线框，和「结论」区分开 —— 它是一块输入区，不是一条结论 */
+.probe-fill {
+  padding: 8px 10px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.probe-fill[hidden] {
+  display: none;
+}
+
+.pf-t {
+  font-size: 11.5px;
+  color: var(--text-2);
+}
+
+.pf-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pf-n {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--accent);
+  min-width: 64px;
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-inp {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  padding: 4px 8px;
+}
+
+/* 「已忽略」：手填了但页面能读到，用的是页面值 */
+.pf-ig {
+  flex: none;
+  font-size: 10.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--warn);
+  background: rgba(226, 163, 60, 0.14);
+  border: 1px solid rgba(226, 163, 60, 0.3);
+  cursor: help;
+}
+
+.pf-del {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  line-height: 1;
+  font-size: 14px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+}
+
+.pf-del:hover {
+  color: var(--danger);
+  border-color: rgba(226, 75, 74, 0.5);
+}
+
+.badge.ok {
+  background: rgba(93, 202, 165, 0.2);
+  color: var(--accent);
+}
+
+.badge.warn {
+  background: rgba(226, 163, 60, 0.2);
+  color: #f0c980;
+}
+
+.badge.bad {
+  background: rgba(226, 75, 74, 0.2);
+  color: #f7c1c1;
+}
+
+.row-w.bad {
+  color: #f0a6a5;
+}
+
+.row-w.ok {
+  color: #9fe4c8;
+}
+
+.probe-summary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  background: rgba(93, 202, 165, 0.08);
+  border: 1px solid rgba(93, 202, 165, 0.24);
+}
+
+.probe-summary.has-bad {
+  background: rgba(226, 75, 74, 0.08);
+  border-color: rgba(226, 75, 74, 0.26);
+}
+
+.ps-ok {
+  color: var(--accent);
+}
+
+.ps-bad {
+  color: #f7c1c1;
+}
+
+button.probe-all {
+  color: var(--accent);
+  border-color: rgba(93, 202, 165, 0.4);
+}
+
+/* ── 上次执行结果 ─────────────────────────────────────────────────────── */
+.run-state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 12px 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  word-break: break-word;
+  border: 1px solid transparent;
+}
+
+.run-state.ok {
+  background: rgba(93, 202, 165, 0.1);
+  border-color: rgba(93, 202, 165, 0.3);
+  color: #9fe4c8;
+}
+
+.run-state.warn {
+  background: rgba(226, 163, 60, 0.1);
+  border-color: rgba(226, 163, 60, 0.32);
+  color: #f0c980;
+}
+
+.run-state.bad {
+  background: rgba(226, 75, 74, 0.1);
+  border-color: rgba(226, 75, 74, 0.32);
+  color: #f7c1c1;
+}
+
+.row-s.bad {
+  color: #f0a6a5;
+}
+
+/* 步骤列表底部的节奏总账：一眼看出录制的时间间隔还在不在 */
+.rhythm {
+  margin-top: 2px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+}
+
+/* 动作选择器顶部的「录制动作」：它是模式不是步骤类型，单独一条，跟 chip 区分开 */
+.pick-record {
+  display: block;
+  width: calc(100% - 24px);
+  margin: 4px 12px 2px;
+  padding: 11px 12px;
+  text-align: left;
+  font-size: 12.5px;
+  border-radius: 10px;
+  color: var(--text);
+  background: rgba(226, 75, 74, 0.1);
+  border: 1px solid rgba(226, 75, 74, 0.35);
+}
+
+.pick-record:hover {
+  background: rgba(226, 75, 74, 0.18);
+}
+
+/* 导入/撤销横幅：右边挂「撤销」，不能让按钮挤在文字后面 */
+.run-state .link {
+  margin-left: auto;
+  flex: none;
+  white-space: nowrap;
+}
+
+/* 上一次导入的快照还在：一行小字 + 撤销入口，不抢视觉 */
+.data-undo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 12px 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.data-undo .link {
+  margin-left: auto;
+  flex: none;
+  white-space: nowrap;
+}
+
+/* 只说一件事的提示层 */
+.alert-body {
+  max-height: 46vh;
+  overflow-y: auto;
+}
+
+.alert-msg {
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+.alert-list {
+  margin: 8px 0 0;
+  padding-left: 16px;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.alert-list li {
+  margin-bottom: 3px;
+  word-break: break-word;
+}
+
+/* 导入面板：拖放区 + 直接铺在上面的 file input
+   input 用 opacity:0 盖满整个区域，用户点到的就是它本身 ——
+   不是脚本替它 click，省掉「用户激活」那一层不确定性 */
+.drop-zone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 20px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  background: rgba(93, 202, 165, 0.05);
+  text-align: center;
+  transition: border-color 0.12s, background 0.12s;
+}
+
+.drop-zone.over {
+  border-color: var(--accent);
+  background: rgba(93, 202, 165, 0.14);
+}
+
+.drop-file {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 0;
+}
+
+.dz-main {
+  font-size: 12.5px;
+  color: var(--text);
+  pointer-events: none;
+}
+
+.dz-sub {
+  font-size: 11px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.or-line {
+  margin: 12px 0 6px;
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.paste-box {
+  min-height: 78px;
+  max-height: 30vh;
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ── 测试模式 ─────────────────────────────────────────────────────────────── */
+
+/*
+ * 首页上的入口行。
+ *
+ * 开着的时候整行亮一档：这个开关改的是「运行会不会留下痕迹」，
+ * 用户准备点运行之前必须先能一眼看出它现在是什么状态 ——
+ * 只在右边写一行小字「已开」不够，滚到别处就看不见了。
+ */
+.test-entry {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 12px 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 11.5px;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.test-entry:hover {
+  border-color: var(--line-strong);
+  background: rgba(93, 202, 165, 0.06);
+}
+
+.test-entry.on {
+  border-color: rgba(93, 202, 165, 0.45);
+  background: rgba(93, 202, 165, 0.1);
+  color: #9fe4c8;
+}
+
+.te-mark {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.test-entry.on .te-mark {
+  color: var(--accent);
+}
+
+.te-t {
+  font-weight: 500;
+}
+
+.te-n {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.test-entry.on .te-n {
+  color: rgba(159, 228, 200, 0.8);
+}
+
+.te-go {
+  color: var(--text-3);
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* 面板里的开关行：和普通表单行区分开，它不是「某个步骤的参数」 */
+.tv-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-2);
+}
+
+/* 新增一行：两个输入框 + 按钮挤在一行里，窄侧边栏也放得下 */
+.tv-add {
+  display: flex;
+  gap: 6px;
+}
+
+/* 按钮不许被挤成竖排：「＋ 添加」折成三行会顶掉输入框的高度 */
+.tv-add button {
+  flex: none;
+  white-space: nowrap;
+}
+
+.tv-add-n {
+  flex: 0 0 34%;
+  min-width: 0;
+}
+
+.tv-add-v {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tv-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-2);
+}
+
+.tv-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tv-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 1px 4px;
+  margin-left: -4px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12px;
+  text-align: left;
+  cursor: text;
+}
+
+.tv-name:hover {
+  border-color: var(--line);
+  background: var(--bg-3);
+}
+
+/*
+ * 类型徽标。
+ *
+ * 变量值永远是字符串，所以这里只能按内容推断 —— 但推断是有用的：
+ * 用户想确认「这个 12 到底是数字还是字符串」时，至少能看出它能不能当数字用，
+ * 而不是去猜 `+` 会不会做加法。
+ */
+.tv-type {
+  flex: none;
+  margin-left: auto;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  line-height: 15px;
+  border: 1px solid transparent;
+}
+
+.tv-type.num {
+  color: #9fe4c8;
+  background: rgba(93, 202, 165, 0.12);
+  border-color: rgba(93, 202, 165, 0.3);
+}
+
+.tv-type.text {
+  color: #f0c980;
+  background: rgba(239, 159, 39, 0.1);
+  border-color: rgba(239, 159, 39, 0.3);
+}
+
+.tv-type.none {
+  color: var(--text-3);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--line);
+}
+
+.tv-del {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-3);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tv-del:hover {
+  border-color: rgba(226, 75, 74, 0.4);
+  background: rgba(226, 75, 74, 0.12);
+  color: var(--danger);
+}
+
+.tv-val {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.tv-meta {
+  font-size: 10.5px;
+  color: var(--text-3);
+  font-family: var(--mono);
+}
+
+.tv-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 2px;
+}
+
+/*
+ * 变量行下面的「立刻算出来」结论。
+ *
+ * 它长在行里面（`.cond-main` 的第二行）而不是弹 toast：toast 1.8 秒就消失，
+ * 而用户要看的是「这三条里哪一条算错了」—— 结论必须留在那一行上，
+ * 才能和旁边的名字、表达式一起看。
+ */
+.var-out {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.var-out.ok {
+  color: #9fe4c8;
+}
+
+.var-out.bad {
+  color: #f0c980;
+}
+
+.vo-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 缺值单独一档颜色：算出来是 0 和「其实没算」长得太像了 */
+.vo-miss {
+  flex: none;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 10px;
+  color: #f0c980;
+  background: rgba(239, 159, 39, 0.12);
+  border: 1px solid rgba(239, 159, 39, 0.3);
+}
+
+.var-calc {
+  min-width: 20px;
+  padding: 0 3px;
+  line-height: 1.5;
+}

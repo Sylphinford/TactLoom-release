@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>TactLoom</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body class="popup">
+    <header class="bar">
+      <img class="logo" src="icons/icon32.png" alt="" />
+      <h1>TactLoom</h1>
+      <span class="ver" id="ver"></span>
+    </header>
+
+    <p class="status" id="status">读取当前页面…</p>
+
+    <div class="actions">
+      <button class="primary" id="rec">开始录制</button>
+      <button class="danger" id="stop">停止并保存</button>
+    </div>
+
+    <div class="sec-head">
+      <span>最近任务</span>
+      <button class="link" id="openPanel">打开侧边栏</button>
+    </div>
+    <ul class="list" id="tasks"></ul>
+
+    <div class="hint">
+      录制时在页面上正常操作即可，右下角面板可以暂停、撤销、完成。
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
