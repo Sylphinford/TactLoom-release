@@ -238,6 +238,59 @@ body.popup {
   border-radius: 0 8px 8px 0;
 }
 
+/* ── 子任务：钻进去编辑 ───────────────────────────────────────────────── */
+/* 虚线框 = 「这是另一份东西」，和本任务的步骤列表区分开 */
+.sub-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
+  background: rgba(93, 202, 165, 0.05);
+}
+
+.sub-tag {
+  font-size: 10.5px;
+  color: var(--accent);
+  letter-spacing: 0.3px;
+}
+
+.sub-from {
+  font-size: 11px;
+  color: var(--text-3);
+  line-height: 1.5;
+}
+
+.sub-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg-2);
+}
+
+/* 判环时那段说明是整句话，横排会被按钮挤成三行 —— 改成上下排 */
+.sub-card.loop {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.sub-card button {
+  flex: none;
+}
+
+.sub-card-meta {
+  flex: 1;
+  min-width: 0;
+  font-size: 10.5px;
+  color: var(--text-3);
+  line-height: 1.5;
+}
+
 /* ── 通用控件 ─────────────────────────────────────────────────────────── */
 .status {
   margin: 0;
@@ -330,6 +383,31 @@ button.row-menu {
   color: var(--text-3);
   min-width: 26px;
   padding: 3px 0;
+}
+
+/*
+ * 行上的收藏星。
+ *
+ * 常驻但**很轻**：没收藏时是灰的空星，扫一眼不抢「运行」的注意力；
+ * 收藏之后变金色实心 —— 这个列表里需要一眼分辨的只有「哪些会出现在弹出窗」。
+ */
+button.mini.star {
+  padding: 3px 3px;
+  min-width: 22px;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--text-3);
+}
+
+button.mini.star:hover {
+  color: #f0c980;
+  border-color: rgba(240, 201, 128, 0.45);
+}
+
+button.mini.star.on {
+  color: #f0c980;
+  border-color: rgba(240, 201, 128, 0.45);
+  background: rgba(240, 201, 128, 0.1);
 }
 
 button.sm {
@@ -1959,69 +2037,12 @@ button.probe-all {
 /* ── 测试模式 ─────────────────────────────────────────────────────────────── */
 
 /*
- * 首页上的入口行。
+ * 入口只有顶栏那一个（`#testbtn`）。
  *
- * 开着的时候整行亮一档：这个开关改的是「运行会不会留下痕迹」，
- * 用户准备点运行之前必须先能一眼看出它现在是什么状态 ——
- * 只在右边写一行小字「已开」不够，滚到别处就看不见了。
+ * 首页原来还有一行同样的入口，两个入口做同一件事 —— 用户要决定点哪个，
+ * 而它们的状态显示方式还不一样。删掉首页那行之后，「变量表在哪儿」只有一个答案：
+ * 顶栏，任何一层编辑里都够得着。
  */
-.test-entry {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin: 0 12px 6px;
-  padding: 7px 10px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.02);
-  font-size: 11.5px;
-  color: var(--text-2);
-  cursor: pointer;
-}
-
-.test-entry:hover {
-  border-color: var(--line-strong);
-  background: rgba(93, 202, 165, 0.06);
-}
-
-.test-entry.on {
-  border-color: rgba(93, 202, 165, 0.45);
-  background: rgba(93, 202, 165, 0.1);
-  color: #9fe4c8;
-}
-
-.te-mark {
-  font-size: 11px;
-  color: var(--text-3);
-}
-
-.test-entry.on .te-mark {
-  color: var(--accent);
-}
-
-.te-t {
-  font-weight: 500;
-}
-
-.te-n {
-  margin-left: auto;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  color: var(--text-3);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.test-entry.on .te-n {
-  color: rgba(159, 228, 200, 0.8);
-}
-
-.te-go {
-  color: var(--text-3);
-  font-size: 14px;
-  line-height: 1;
-}
 
 /* 面板里的开关行：和普通表单行区分开，它不是「某个步骤的参数」 */
 .tv-switch {
