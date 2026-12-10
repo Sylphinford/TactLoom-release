@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "TactLoom",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "录制你在网页上的操作，识别页面状态，按条件自动重放。",
   "minimum_chrome_version": "114",
   "permissions": ["storage", "tabs", "sidePanel"],

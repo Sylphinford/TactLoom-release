@@ -18,6 +18,15 @@
   box-sizing: border-box;
 }
 
+/*
+ * `hidden` 属性只靠浏览器的默认样式生效（`display: none`），而我们自己写的
+ * `.range-form { display: flex }` 这类规则优先级更高 —— 结果就是「设了 hidden 却还显示」。
+ * 折叠区一律靠这个属性控制，所以在这里统一兜住。
+ */
+[hidden] {
+  display: none !important;
+}
+
 html,
 body {
   height: 100%;
@@ -963,6 +972,12 @@ body.sorting * {
   color: #f7c1c1;
 }
 
+/* 有备选目标：不是问题，只是提醒这一步的落点不止一个 */
+.badge.alt {
+  background: rgba(93, 202, 165, 0.08);
+  color: var(--text-2);
+}
+
 /* 弱定位策略（CSS 路径 / 坐标）：能跑，但页面一改就失效，值得扫列表时留意 */
 .badge.tgt-weak {
   background: rgba(226, 163, 60, 0.16);
@@ -1188,6 +1203,137 @@ button.row-probe:disabled {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* ── 「或者」目标 ─────────────────────────────────────────────────────── */
+
+/*
+ * 一组「或者」= 另一个也接受的落点。
+ *
+ * 画法必须和主目标区分开：主目标是「这一步点谁」，这些是「点不到主目标时退到谁」，
+ * 两者不是并列关系，视觉上一样的话用户会以为可以随便挑一个。
+ */
+.chain-alt {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.alt-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+}
+
+.alt-k {
+  flex: none;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: rgba(93, 202, 165, 0.1);
+  color: var(--text-2);
+  font-size: 9.5px;
+}
+
+.alt-v {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+button.alt-del {
+  flex: none;
+  color: var(--text-3);
+}
+
+button.alt-del:hover {
+  color: #f7c1c1;
+}
+
+/* 加一组目标的入口：虚线框，明确「可以再加」而不是「已经有的」 */
+.add-alt-row {
+  display: flex;
+}
+
+button.add-alt {
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 11px;
+}
+
+button.add-alt:hover {
+  border-color: var(--accent-strong);
+  color: var(--accent);
+  background: rgba(93, 202, 165, 0.05);
+}
+
+button.add-alt.on {
+  border-style: solid;
+  border-color: var(--accent-strong);
+  color: var(--accent);
+  background: rgba(93, 202, 165, 0.1);
+}
+
+/*
+ * 按编号批量追加。
+ *
+ * 比「再加一个目标」更次要一档（虚线更淡、字更小）：它只对「id 带连续编号」的
+ * 列表有用，大多数步骤用不上。放在旁边当第二种加法，不抢主按钮的位置。
+ */
+.range-add {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+button.add-secondary {
+  padding: 6px 9px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-3);
+  font-size: 10.5px;
+}
+
+button.add-secondary:hover {
+  border-color: var(--line-strong);
+  color: var(--text-2);
+}
+
+.range-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg-2);
+}
+
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.range-row .inp.num {
+  width: 64px;
+  text-align: center;
+}
+
+.rr-k,
+.rr-dash {
+  font-size: 11px;
+  color: var(--text-2);
 }
 
 /* ── 分支入口 ─────────────────────────────────────────────────────────── */
