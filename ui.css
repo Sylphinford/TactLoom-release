@@ -2387,3 +2387,204 @@ button.probe-all {
   padding: 0 3px;
   line-height: 1.5;
 }
+
+/* ── 变量名辅助：字段里的插入按钮 + 面板里的「本任务的变量」 ────────────── */
+
+/* 字段 + 按钮竖着排。按钮不放进 label 里，否则点按钮会顺带聚焦输入框 */
+.fld-vars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* 注意：不要叫 .var-row —— 那是「设置变量」赋值行早就用着的类名
+   （.cond-row var-row，见 stepForm 的 varRow），这里写 flex-direction: column
+   会把那条横排的卡片掰成竖排。 */
+.var-insert {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+button.var-btn {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.var-btn-i {
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* 弹层占位而不是浮层：侧边栏只有 400px 宽，浮层贴着底边会被裁掉，
+   而它下面的内容本来也不急着看 */
+.var-pop {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg-2);
+}
+
+.var-q {
+  flex: none;
+}
+
+.var-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 190px;
+  overflow: auto;
+}
+
+.var-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  font-size: 11.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.var-item b {
+  font-family: var(--mono);
+  font-weight: 500;
+}
+
+.var-item span {
+  margin-left: auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-3);
+  font-size: 10.5px;
+}
+
+.var-item:hover {
+  background: var(--bg-3);
+}
+
+/* 键盘选中项要能一眼看到 —— 不然按了 ↓ 也不知道选的是哪一行 */
+.var-item.on {
+  border-color: var(--accent-strong);
+  background: var(--bg-3);
+}
+
+.var-empty {
+  padding: 6px 2px;
+  color: var(--text-3);
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+/* ── 面板里的两段：本任务的变量 / 测试变量 ───────────────────────────────── */
+
+.tv-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.tv-sec-h {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.tv-sec-t {
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  color: var(--text-2);
+}
+
+.tv-sec-n {
+  margin-left: auto;
+  color: var(--text-3);
+  font-size: 10.5px;
+}
+
+/* 分隔线把「跟着任务走」和「只是调试草稿」分开 */
+.tv-sec-h.test {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.tv-own {
+  gap: 6px;
+}
+
+/* 一行一个变量：名字 / 初值 / 引用数 / 删除 */
+.tv-line {
+  display: grid;
+  grid-template-columns: minmax(48px, 34%) 1fr auto auto;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-2);
+}
+
+.tv-line .tv-name {
+  font-size: 11.5px;
+}
+
+/* 只在脚本里出现过、还没预设的名字：虚线下划线，和「真的存在」区分开 */
+.tv-line.loose .tv-name {
+  border-bottom: 1px dashed var(--line-strong);
+  border-radius: 4px;
+}
+
+.tv-tval {
+  min-width: 0;
+  padding: 4px 7px;
+  font-size: 11.5px;
+}
+
+.tv-uses {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--bg-3);
+  color: var(--text-2);
+  font-size: 9.5px;
+  white-space: nowrap;
+}
+
+/* 没被引用时不要用醒目的底色：那不是错，只是还没用上 */
+.tv-uses.zero {
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--text-3);
+}
+
+/* 有引用的那个徽标是可点的：点开能看到引用在哪，再点一下就跳过去 */
+button.tv-uses {
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.tv-uses:hover {
+  background: var(--bg-3);
+  color: var(--text);
+}
+
+.tv-foot-note {
+  color: var(--text-3);
+  font-size: 10.5px;
+  line-height: 1.6;
+}
